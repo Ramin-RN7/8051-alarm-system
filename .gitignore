@@ -1,0 +1,26 @@
+# Keil uVision / C51 build output and per-user settings
+Objects/
+Listings/
+*.obj
+*.lst
+*.m51
+*.hex
+*.axf
+*.uvopt
+*.uvgui.*
+*.bak
+*.build_log.htm
+*.plg
+# SDCC output
+build-check/out/
+*.ihx
+*.rel
+*.map
+*.mem
+*.rst
+*.sym
+*.lk
+*.asm
+# OS / editor
+Thumbs.db
+.DS_Store
