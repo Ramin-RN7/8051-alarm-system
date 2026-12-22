@@ -5,7 +5,7 @@ Written for the OTH Regensburg course *Multicore & Multiprocessor Design for Rel
 
 Only change to the original source: the two student ID numbers were removed from the header comment (lines 5 and 6). Everything else is byte-identical.
 
-## What it does
+## Intended alarm behavior
 
 Six alarm inputs (zones) drive six LEDs, with an acknowledge button and a reset button:
 
@@ -17,7 +17,7 @@ Six alarm inputs (zones) drive six LEDs, with an acknowledge button and a reset 
 | Normal (fault cleared) | none | steady on |
 | Normal (fault cleared) | reset | off |
 
-(The state table comes from the assignment brief.)
+(The state table comes from the assignment brief; the archived firmware implements most of the intended behavior, but the latch edge cases below are not fully compliant.)
 
 Pin use, as read from `src/alarm_system.c`:
 
@@ -51,6 +51,9 @@ sh build-check/sdcc-compile-check.sh
 Result when run for this repo: compiles and links with no errors (291 bytes of code in SDCC). That is a compile check with a different compiler. It is not a Keil build, a simulation, or a hardware test.
 
 ## Known limitations (from reading the code)
+
+- An acknowledged LED may stay lit when its fault clears, but a new alarm in another zone can overwrite the held output before reset. For example, after zone 1 is acknowledged and clears, a zone 2 fault can replace the zone 1 display.
+- A fault that clears before acknowledgement may leave its LED off; the latched event is not reliably retained until reset. The original source is preserved, rather than silently changing the assignment implementation.
 
 - Acknowledge and reset share bits 6 and 7 of P1 and are compared for exact values, so pressing both together is ignored.
 - `P1` is initialised to `0x00`. On a real 8051 the port pins must be written high before they can be read as inputs; this was only exercised in the simulator.
